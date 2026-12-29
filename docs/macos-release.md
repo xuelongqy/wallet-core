@@ -14,11 +14,13 @@ validation does not establish hosted build, runtime or upload acceptance.
 
 ## Build and artifact contract
 
-1. `macos-15` builds and runs arm64; `macos-15-intel` builds and runs x86_64. Both
+1. `macos-26` builds and runs arm64 and packages the universal XCFramework.
+   `macos-15-intel` builds and runs x86_64. Both architectures
    use Release, minimum macOS 12.0, pinned Rust `nightly-2025-12-11` and cbindgen
    `0.29.2`, source-pinned Protobuf `3.20.3`, JSON from `tools/dependencies-version`,
-   and Boost headers `1.83.0`. CMake/Ninja come from the runner/Homebrew; actual
-   Xcode, Clang, SDK, Swift, Rust and CMake versions are recorded in each manifest.
+   and Boost headers `1.83.0`. The build uses the runner’s CMake and Ninja,
+   installing only missing tools with Homebrew. Each manifest records the actual
+   Xcode, Clang, SDK, Swift, Rust and CMake versions.
 2. `tools/macos-release-build` bootstraps protobuf and the repository's two native
    plugins, then runs `tools/generate-files native` serially. A fresh checkout needs
    no generated headers or previous Core/Rust libraries. No Swift wrapper,
@@ -47,7 +49,7 @@ validation does not establish hosted build, runtime or upload acceptance.
 The XCFramework contains one `macos-arm64_x86_64` framework slice. It exposes the C
 module; generated Swift WalletCore wrappers are not included. Ad hoc signing is a
 local integrity check, not Developer ID signing or notarization. Metadata enforces
-macOS 12.0; CI runs on macOS 15, so execution on macOS 12 itself is not covered.
+macOS 12.0. CI runs on macOS 26 and 15, so execution on macOS 12 itself is not covered.
 
 ## Local commands
 

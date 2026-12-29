@@ -76,7 +76,7 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            runner: macos-15
+            runner: macos-26
           - arch: x86_64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
@@ -86,8 +86,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Install CMake and Ninja
-        run: brew install cmake ninja
+      - name: Ensure CMake and Ninja are available
+        run: |
+          command -v cmake || brew install cmake
+          command -v ninja || brew install ninja
       - name: Cache dependency sources and native host tools
         uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
         with:
@@ -119,7 +121,7 @@ jobs:
 
   package:
     needs: [preflight, release-preflight, build]
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
